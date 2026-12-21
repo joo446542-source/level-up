@@ -1,0 +1,454 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #10111b;
+    color: white;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    padding: 35px 15px;
+    background: linear-gradient(135deg, #6528d9, #176bd1);
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 38px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #e4e4ff;
+}
+
+main {
+    max-width: 850px;
+    margin: auto;
+}
+
+section {
+    background: #1b1d2b;
+    padding: 22px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    border: 1px solid #303247;
+}
+
+h2 {
+    margin-bottom: 18px;
+    color: #b69aff;
+}
+
+.welcome p {
+    color: #c5c6d5;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 12px;
+    background: #282a3c;
+    color: white;
+    border: 1px solid #41445d;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+input::placeholder {
+    color: #aaaabd;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #d4d4e5;
+}
+
+button {
+    background: linear-gradient(135deg, #793eff, #3679ed);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    gap: 10px;
+}
+
+.calendar-header h3 {
+    color: white;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 7px;
+}
+
+.day {
+    background: #292b3e;
+    min-height: 65px;
+    padding: 10px 5px;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.day:hover {
+    border-color: #9b70ff;
+}
+
+.day.selected {
+    background: #693bd0;
+    border-color: #b69aff;
+}
+
+.day.today {
+    border: 1px solid #42b9ff;
+}
+
+.day.has-task::after {
+    content: "•";
+    display: block;
+    color: #55d6a5;
+    font-size: 22px;
+}
+
+.weekday {
+    text-align: center;
+    color: #a9a9c5;
+    padding: 8px 0;
+    font-size: 13px;
+}
+
+.task-card {
+    background: #292b3e;
+    border-right: 4px solid #8c5bff;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 9px;
+}
+
+.task-card h3 {
+    margin-bottom: 8px;
+}
+
+.task-card p {
+    color: #c2c3d5;
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.task-card button {
+    margin-top: 10px;
+    margin-left: 5px;
+}
+
+.delete-btn {
+    background: #c43c55;
+}
+
+.done-btn {
+    background: #168b68;
+}
+
+.done {
+    opacity: 0.55;
+}
+
+.done h3 {
+    text-decoration: line-through;
+}
+
+.empty {
+    color: #aaaabd;
+    text-align: center;
+    padding: 20px;
+}
+
+footer {
+    text-align: center;
+    color: #85869b;
+    padding: 20px;
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 10px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    section {
+        padding: 15px;
+    }
+
+    .day {
+        min-height: 50px;
+        padding: 8px 2px;
+        font-size: 13px;
+    }
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: #292b3e;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.stat-card h3 {
+    color: #aaaabd;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.stat-card p {
+    color: #a987ff;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.progress-title {
+    margin-bottom: 12px;
+}
+
+.progress-background {
+    background: #303247;
+    height: 15px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+#progressBar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #793eff, #42d6a4);
+    border-radius: 20px;
+    transition: width 0.4s;
+}
+
+#progressText {
+    color: #42d6a4;
+    text-align: center;
+    font-weight: bold;
+}
+
+@media (max-width: 400px) {
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+.priority-high {
+    border-right-color: #ff4d64;
+}
+
+.priority-medium {
+    border-right-color: #ffbd4a;
+}
+
+.priority-low {
+    border-right-color: #42d6a4;
+}
+.priority-high {
+    border-right-color: #ff4d64;
+}
+
+.priority-medium {
+    border-right-color: #ffbd4a;
+}
+
+.priority-low {
+    border-right-color: #42d6a4;
+}
+
+.weekly-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+.weekly-day {
+    background: #292b3e;
+    padding: 12px 3px;
+    border-radius: 9px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid transparent;
+    font-size: 13px;
+}
+
+.weekly-day:hover {
+    border-color: #a987ff;
+}
+
+.weekly-day.active {
+    background: #693bd0;
+    border-color: #b69aff;
+}
+
+.weekly-day small {
+    display: block;
+    margin-top: 7px;
+    color: #55d6a5;
+}
+
+.weekly-section h3 {
+    margin-bottom: 15px;
+}
+
+@media (max-width: 500px) {
+    .weekly-days {
+        gap: 3px;
+    }
+
+    .weekly-day {
+        font-size: 11px;
+        padding: 9px 1px;
+    }
+}
+
+
+.focus-section {
+    text-align: center;
+}
+
+#focusMode {
+    color: #aaaabd;
+    margin-bottom: 15px;
+}
+
+#timerDisplay {
+    font-size: 65px;
+    font-weight: bold;
+    color: #a987ff;
+    margin: 20px 0;
+    direction: ltr;
+}
+
+.timer-buttons,
+.timer-modes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+#pauseTimer {
+    background: #b47a28;
+}
+
+#resetTimer {
+    background: #c43c55;
+}
+
+#breakModeBtn {
+    background: #168b68;
+}
+
+@media (max-width: 400px) {
+    #timerDisplay {
+        font-size: 48px;
+    }
+}
+
+.focus-section {
+    text-align: center;
+}
+
+#focusMode {
+    color: #aaaabd;
+    margin-bottom: 15px;
+}
+
+#timerDisplay {
+    font-size: 65px;
+    font-weight: bold;
+    color: #a987ff;
+    margin: 20px 0;
+    direction: ltr;
+}
+
+.timer-buttons,
+.timer-modes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+#pauseTimer {
+    background: #b47a28;
+}
+
+#resetTimer {
+    background: #c43c55;
+}
+
+#breakModeBtn {
+    background: #168b68;
+}
+
+@media (max-width: 400px) {
+    #timerDisplay {
+        font-size: 48px;
+    }
+}
+.streak-section {
+    margin: 25px 0;
+    text-align: center;
+}
+
+.streak-card {
+    background: linear-gradient(135deg, #24134a, #142b50);
+    border: 1px solid #8055dc;
+    border-radius: 18px;
+    padding: 25px;
+}
+
+.streak-card h3 {
+    font-size: 50px;
+    color: #b58aff;
+    margin: 10px;
+}
+
+.streak-card p {
+    color: white;
+    font-size: 16px;
+}

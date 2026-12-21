@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEVEL UP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>LEVEL UP 🚀</h1>
+        <p>نظّم حياتك وحقق أهدافك</p>
+    </header>
+
+    <main>
+        
+<section class="dashboard">
+    <h2>📊 لوحة التحكم</h2>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h3>كل المهام</h3>
+            <p id="totalTasks">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>المكتملة</h3>
+            <p id="completedTasks">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>المتبقية</h3>
+            <p id="remainingTasks">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>المتأخرة</h3>
+            <p id="overdueTasks">0</p>
+        </div>
+    </div>
+
+    <h3 class="progress-title">نسبة الإنجاز</h3>
+
+    <div class="progress-background">
+        <div id="progressBar"></div>
+    </div>
+
+    <p id="progressText">0% مكتمل</p>
+</section>
+
+        <section class="welcome">
+            <h2>أهلاً بيك!</h2>
+            <p>كل يوم فرصة جديدة لإنجاز حاجة مهمة.</p>
+        </section>
+
+      
+<section class="weekly-section">
+    <h2>📅 جدول الأسبوع</h2>
+
+    <div class="weekly-days" id="weeklyDays"></div>
+
+    <h3 id="weeklyDateTitle">مهام اليوم المختار</h3>
+    <div id="weeklyTasks"></div>
+</section>
+
+            <h2>➕ أضف مهمة جديدة</h2>
+
+            <input type="text" id="taskName" placeholder="اكتب اسم المهمة">
+
+            <select id="taskType">
+                <option value="دراسة">دراسة</option>
+                <option value="البيت">البيت</option>
+                <option value="أهداف">أهداف</option>
+                <option value="مواعيد">مواعيد</option>
+                <option value="أخرى">أخرى</option>
+            </select>
+
+            <label>موعد انتهاء المهمة:</label>
+            <input type="date" id="taskDate">
+
+            <select id="taskPriority">
+                <option value="عالية">أولوية عالية</option>
+                <option value="متوسطة">أولوية متوسطة</option>
+                <option value="منخفضة">أولوية منخفضة</option>
+            </select>
+
+            <button id="addTask">إضافة المهمة</button>
+        </section>
+
+
+<section class="focus-section">
+    <h2>⏱️ مؤقت التركيز</h2>
+
+    <p id="focusMode">وقت التركيز</p>
+
+    <div id="timerDisplay">25:00</div>
+
+    <div class="timer-buttons">
+        <button id="startTimer">ابدأ</button>
+        <button id="pauseTimer">إيقاف مؤقت</button>
+        <button id="resetTimer">إعادة</button>
+    </div>
+
+    <div class="timer-modes">
+        <button id="focusModeBtn">تركيز 25 دقيقة</button>
+        <button id="breakModeBtn">راحة 5 دقائق</button>
+    </div>
+</section>
+
+<section class="streak-section">
+    <h2>🔥 DAILY STREAK</h2>
+    <div class="streak-card">
+        <h3 id="streakCount">0</h3>
+        <p>Days in a row</p>
+        <p>🏆 Best Streak: <span id="bestStreak">0</span></p>
+    </div>
+</section>
+        <section class="calendar-section">
+            <h2>📅 التقويم الشهري</h2>
+            <div class="calendar-header">
+                <button id="prevMonth">❮</button>
+                <h3 id="monthYear"></h3>
+                <button id="nextMonth">❯</button>
+            </div>
+            <div id="calendar" class="calendar"></div>
+        </section>
+
+        <section class="tasks-section">
+            <h2 id="selectedDateTitle">مهام اليوم</h2>
+            <div id="taskList"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>LEVEL UP © 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
